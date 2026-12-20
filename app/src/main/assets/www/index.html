@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="A simple Class 10 study planner and chapter checklist for Maths, Science and Social Science.">
+<meta name="application-name" content="STUDYHQ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STUDYHQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>STUDYHQ · My Study Plan</title>
+<style>
+:root{--bg:#fff8ed;--card:#fff;--ink:#233047;--muted:#718096;--line:#eee7dc;--soft:#fff0d9;--blue:#477de8;--green:#27a779;--purple:#9466d8;--yellow:#f5bd50;--pink:#ef8d9d;--shadow:0 8px 24px rgba(63,59,49,.07)}
+[data-theme="dark"]{--bg:#111827;--card:#1d293b;--ink:#edf3ff;--muted:#a8b5ca;--line:#344256;--soft:#29364a;--shadow:0 8px 26px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,"Aptos",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:20px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#ffbd62,#f18c84);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;box-shadow:0 5px 14px #f2b17a55}.brand strong{font-size:18px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.smallbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 11px;font-size:12px;font-weight:750}.smallbtn:hover{border-color:var(--blue)}
+.hero{background:linear-gradient(115deg,#fff0d6,#fce9ed 62%,#eee9ff);color:#26334a;border-radius:23px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:var(--shadow);margin-bottom:16px}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 5px;letter-spacing:-.04em}.hero p{margin:0;color:#667085;font-size:14px;line-height:1.45}.hero-bubble{width:82px;height:82px;border-radius:26px;background:#fff9;display:grid;place-items:center;font-size:43px;flex:none}
+.nav{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}.nav button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:10px 15px;border-radius:13px;font-weight:800;font-size:13px}.nav button.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.summary{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin-bottom:16px}.summary-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow)}.sum-label{font-size:11px;color:var(--muted);font-weight:800}.sum-value{font-size:23px;font-weight:900;margin:4px 0}.sum-small{font-size:11px;color:var(--muted)}.bar{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ca7f7,#54c7a3);border-radius:20px;transition:width .2s}
+.date-panel,.content-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.date-head{padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.date-title{display:flex;align-items:center;gap:10px}.date-icon{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px}.date-title h2{margin:0;font-size:18px}.date-title p{margin:2px 0 0;font-size:11px;color:var(--muted)}.date-actions{display:flex;gap:7px}.arrow{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:900}.arrow:disabled{opacity:.35;cursor:not-allowed}
+.week-strip{display:flex;gap:6px;overflow:auto;padding:11px 14px;border-bottom:1px solid var(--line);scrollbar-width:thin}.day-pill{min-width:54px;border:1px solid transparent;background:var(--bg);color:var(--muted);padding:7px 6px;border-radius:12px;text-align:center}.day-pill strong{display:block;font-size:14px;color:var(--ink)}.day-pill small{display:block;font-size:9px;font-weight:800}.day-pill.active{background:#e9f0ff;border-color:#8db1ff;color:#355fb4}.day-pill.active strong{color:#234caa}.day-pill.done:after{content:"•";display:block;color:#25a779;font-size:13px;line-height:8px}
+.day-progress{padding:12px 17px 3px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}.day-progress strong{font-size:13px}.day-content{padding:13px 14px 17px}.subject-card{border:1px solid var(--line);border-radius:15px;margin:0 0 12px;overflow:hidden}.subject-band{display:flex;align-items:center;gap:9px;padding:10px 13px;font-size:12px;font-weight:900;letter-spacing:.04em}.subject-band.math{background:#edf3ff;color:#3768c5}.subject-band.science{background:#e8f8f1;color:#19835d}.subject-band.sst{background:#f2edff;color:#7b52c0}.subject-icon{width:26px;height:26px;border-radius:9px;background:#fff9;display:grid;place-items:center;font-size:15px}.subject-body{padding:8px 12px 10px}.chapter{padding:9px 2px 10px;border-bottom:1px dashed var(--line)}.chapter:last-child{border-bottom:0}.chapter-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px}.chapter-name{font-size:14px;font-weight:850;line-height:1.35}.chapter-sub{font-size:10px;color:var(--muted);margin-top:3px}.level{font-size:9px;font-weight:850;border-radius:99px;padding:4px 8px;background:var(--bg);color:var(--muted);white-space:nowrap}.tasks{display:flex;flex-wrap:wrap;gap:7px}.task{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:7px 10px;min-height:36px;font-size:12px;font-weight:700;cursor:pointer;user-select:none}.task:hover{border-color:#9db8ee}.task input{appearance:none;width:18px;height:18px;border-radius:6px;border:1.6px solid #aab5c5;background:var(--card);margin:0;display:grid;place-items:center;flex:none}.task input:checked{background:#35a97c;border-color:#35a97c}.task input:checked:after{content:"✓";color:white;font-size:13px;font-weight:900}.task.done{background:#eaf8f1;border-color:#c7ead9;color:#267b5c}.task.done span{text-decoration:line-through;text-decoration-thickness:1px}.note{border-radius:13px;background:#fff7e8;color:#795b24;padding:11px 13px;font-size:12px;line-height:1.5;margin:6px 0 12px}.empty-day{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}.empty-day .emoji{font-size:32px;margin-bottom:7px}
+.week-title{padding:14px 16px 0;font-size:13px;font-weight:900}.schedule-day{border-top:1px solid var(--line);padding:14px 16px}.schedule-day:first-of-type{border-top:0}.schedule-day-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.schedule-day-head strong{font-size:14px}.phase{font-size:10px;font-weight:850;color:var(--muted);background:var(--bg);padding:5px 8px;border-radius:99px}.mini-subject{font-size:11px;font-weight:900;margin:7px 0 5px}.mini-chapters{display:flex;flex-wrap:wrap;gap:6px}.mini-chapter{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;color:var(--ink)}.mini-chapter.done{background:#eaf8f1;color:#267b5c;border-color:#c7ead9}
+.chapter-tools{padding:14px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.chapter-tools input,.chapter-tools select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px 12px;font-size:12px}.chapter-grid{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chapter-tile{border:1px solid var(--line);border-radius:14px;padding:12px}.chapter-tile h3{font-size:13px;margin:0 0 5px}.chapter-tile p{font-size:10px;color:var(--muted);margin:0 0 8px}.tile-bar{height:7px;border-radius:20px;background:var(--line);overflow:hidden}.tile-bar span{display:block;height:100%;background:#42b78a}.tile-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:6px}
+.progress-list{padding:14px;display:grid;gap:10px}.progress-row{border:1px solid var(--line);border-radius:13px;padding:12px}.progress-row-head{display:flex;justify-content:space-between;font-size:13px;font-weight:850}.progress-row small{font-size:10px;color:var(--muted)}.bottom-note{text-align:center;color:var(--muted);font-size:10px;padding:18px 4px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,15px);opacity:0;background:var(--ink);color:var(--card);border-radius:12px;padding:10px 15px;font-size:12px;z-index:10;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.overview-tabs{display:flex;gap:8px;padding:13px 14px 3px;overflow:auto}
+.subject-pill{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:13px;padding:10px 14px;font-size:12px;font-weight:900;white-space:nowrap}
+.subject-pill.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 14px}
+.overview-stat{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0}
+.overview-stat strong{display:block;font-size:21px;line-height:1.1;margin-bottom:4px}
+.overview-stat span{font-size:10px;color:var(--muted);font-weight:800}
+.overview-tools{display:flex;align-items:center;gap:8px;padding:10px 14px 13px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.overview-tools input,.overview-tools select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px 12px;font-size:12px;min-height:38px}
+.overview-tools input{flex:1;min-width:150px}.overview-showing{font-size:10px;color:var(--muted);margin-left:auto}
+.matrix-scroll-hint{display:none;padding:0 14px 8px;color:var(--muted);font-size:10px}
+.matrix-wrap{overflow:auto;max-height:calc(100vh - 370px);border-top:1px solid var(--line);scrollbar-width:thin}
+.matrix-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;font-size:11px}
+.matrix-table th,.matrix-table td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 7px;text-align:center;background:var(--card)}
+.matrix-table thead th{position:sticky;top:0;z-index:3;background:var(--soft);color:var(--ink);font-size:10px;line-height:1.25;min-width:76px;max-width:90px;white-space:normal}
+.matrix-table thead th:first-child{left:0;z-index:5;min-width:230px;max-width:260px;text-align:left;padding-left:13px}
+.matrix-table tbody td:first-child{position:sticky;left:0;z-index:2;min-width:230px;max-width:260px;text-align:left;padding:10px 12px;background:var(--card)}
+.matrix-table th:last-child,.matrix-table td:last-child{border-right:0;min-width:105px}
+.matrix-table .chapter-cell strong{display:block;font-size:11px;line-height:1.35}
+.matrix-table .chapter-cell small{display:block;font-size:9px;color:var(--muted);margin-top:3px;line-height:1.3}
+.matrix-group td{position:static!important;background:var(--bg)!important;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.04em;text-align:left!important;padding:8px 12px!important}
+.matrix-cell{min-width:76px}.matrix-check{appearance:none;width:20px;height:20px;border:1.7px solid #aab5c5;border-radius:6px;background:var(--bg);margin:0;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.matrix-check:checked{background:#35a97c;border-color:#35a97c}.matrix-check:checked:after{content:'✓';color:#fff;font-size:14px;font-weight:900}
+.matrix-check:indeterminate{background:#f2bd55;border-color:#d89d24}.matrix-check:indeterminate:after{content:'–';color:#49370e;font-size:16px;font-weight:900}
+.matrix-na{color:var(--muted);opacity:.55;font-size:13px}.matrix-count{display:block;color:var(--muted);font-size:9px;margin-top:3px;white-space:nowrap}
+.matrix-progress{min-width:105px!important;text-align:left!important}.matrix-progress strong{display:block;font-size:11px}.matrix-progress small{font-size:9px;color:var(--muted)}.matrix-progress .tile-bar{margin-top:5px;height:5px}
+.overview-footnote{padding:12px 14px 15px;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:760px){.overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px}.overview-stat{padding:9px}.overview-stat strong{font-size:18px}.overview-stat span{font-size:9px}.matrix-scroll-hint{display:block}.matrix-wrap{max-height:none}.overview-tools{padding:9px 10px 11px}.overview-showing{width:100%;margin:0}.subject-pill{padding:9px 11px}}
+@media(max-width:420px){.overview-stats{grid-template-columns:1fr 1fr}.overview-stat:first-child{grid-column:1/-1}}
+@media(max-width:760px){.app{padding:12px 12px 36px}.top{align-items:flex-start}.hero{padding:18px}.hero-bubble{width:58px;height:58px;font-size:30px;border-radius:20px}.summary{grid-template-columns:1fr 1fr}.summary-card:first-child{grid-column:1/-1}.date-head{align-items:flex-start}.chapter-grid{grid-template-columns:1fr}.task{font-size:11px;padding:7px 8px}.subject-body{padding:7px 10px}.date-title h2{font-size:16px}}
+@media(max-width:420px){.brand-sub{display:none}.top-actions .hide-small{display:none}.hero p{font-size:12px}.hero-bubble{display:none}.day-progress{font-size:11px}.task{width:calc(50% - 4px);justify-content:flex-start}.date-actions{gap:4px}.arrow{width:32px;height:32px}}
+
+/* Installable tablet app polish */
+html{min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body{min-height:100%;padding-bottom:env(safe-area-inset-bottom)}
+button,.task,input,select{touch-action:manipulation}
+.smallbtn{min-height:42px}
+.install-overlay{position:fixed;inset:0;z-index:100;background:rgba(14,22,37,.58);display:grid;place-items:center;padding:18px;overflow:auto}
+.install-overlay.hidden{display:none!important}
+.install-card{width:min(100%,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.install-card-top{display:flex;justify-content:space-between;align-items:center}
+.install-app-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#596df0,#8f5fe8);display:grid;place-items:center;color:#fff;font-size:27px;font-weight:950}
+.install-close{border:0;background:var(--bg);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:24px;line-height:1}
+.install-card h2{font-size:22px;margin:15px 0 6px}.install-intro,.install-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.install-steps{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;font-size:13px;line-height:1.55}
+.install-steps ol{padding-left:21px;margin:8px 0 0}.install-steps li{padding:2px 0}.install-steps p{margin:7px 0 0;color:var(--muted)}
+.install-note{background:var(--soft);padding:11px 12px;border-radius:12px}.install-done{width:100%;background:var(--ink);color:var(--card);min-height:46px}
+@media(min-width:761px){.install-card{padding:24px}}
+@media(max-width:760px){.top-actions{gap:5px}.smallbtn{min-height:44px;padding:9px 10px}.app{padding-top:max(12px,env(safe-area-inset-top))}.nav button{min-height:44px}}
+@media(display-mode:standalone){.bottom-note{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+
+.native-app #installBtn,.native-app #installHelp{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><div class="logo">S</div><div><strong>STUDYHQ</strong><small>Class 10 · 22 Dec 2026 – 31 Jan 2027</small></div></div>
+  <div class="top-actions">
+   <button class="smallbtn hide-small" id="exportBtn">⬇ Save backup</button>
+   <button class="smallbtn hide-small" id="importBtn">⬆ Restore</button><input type="file" id="importFile" accept="application/json" hidden>
+   <button class="smallbtn" id="installBtn" type="button">📲 Install app</button>
+   <button class="smallbtn" id="themeBtn">🌙 Dark</button>
+  </div>
+ </header>
+ <section class="hero">
+  <div><h1>One day at a time! 🌟</h1><p>Follow your plan, tick off each little task and watch your progress grow.</p></div>
+  <div class="hero-bubble">📚</div>
+ </section>
+ <nav class="nav" aria-label="Main menu">
+  <button class="active" data-view="plan">📅 My plan</button>
+  <button data-view="overview">📋 Subject overview</button>
+  <button data-view="chapters">📖 All chapters</button>
+  <button data-view="progress">⭐ My progress</button>
+ </nav>
+ <section id="planView">
+  <div class="summary">
+   <div class="summary-card"><div class="sum-label">MY PLAN PROGRESS</div><div class="sum-value" id="allPct">0%</div><div class="sum-small" id="allCount">0 of 429 tasks done</div><div class="bar"><span id="allBar"></span></div></div>
+   <div class="summary-card"><div class="sum-label">THIS DAY</div><div class="sum-value" id="todayCount">0/0</div><div class="sum-small">tasks finished</div></div>
+   <div class="summary-card"><div class="sum-label">PLAN DAYS LEFT</div><div class="sum-value" id="daysLeft">41</div><div class="sum-small">days in this plan</div></div>
+  </div>
+  <div class="date-panel">
+   <div class="date-head"><div class="date-title"><div class="date-icon" id="dateEmoji">🗓️</div><div><h2 id="dateTitle">Tuesday, 22 December</h2><p id="dateSubtitle">Learning day · Maths + Science</p></div></div><div class="date-actions"><button class="arrow" id="prevDay" aria-label="Previous day">‹</button><button class="arrow" id="nextDay" aria-label="Next day">›</button></div></div>
+   <div class="week-strip" id="weekStrip"></div>
+   <div class="day-progress"><strong id="dayProgressText">Today's tasks</strong><span id="dayProgressCount">0 of 0 done</span></div><div class="bar" style="margin:0 17px 8px"><span id="dayBar"></span></div>
+   <div class="day-content" id="dayContent"></div>
+  </div>
+ </section>
+ <section id="chaptersView" class="content-panel hidden">
+  <div class="date-head"><div class="date-title"><div class="date-icon">📖</div><div><h2>All chapters</h2><p>See what you are learning in each subject.</p></div></div></div>
+  <div class="chapter-tools"><input id="chapterSearch" placeholder="Find a chapter…"><select id="chapterSubject"><option value="all">All subjects</option><option value="math">Maths</option><option value="science">Science</option><option value="sst">SST</option></select></div>
+  <div class="chapter-grid" id="chapterGrid"></div>
+ </section>
+ <section id="overviewView" class="content-panel hidden">
+  <div class="date-head"><div class="date-title"><div class="date-icon">📋</div><div><h2>Subject overview</h2><p>See every chapter and its checklist in one place.</p></div></div></div>
+  <div class="overview-tabs" id="overviewTabs">
+   <button class="subject-pill active" data-subject="math">➗ Maths</button>
+   <button class="subject-pill" data-subject="science">🔬 Science</button>
+   <button class="subject-pill" data-subject="sst">🌍 Social Science</button>
+  </div>
+  <div class="overview-stats" id="overviewStats"></div>
+  <div class="overview-tools"><input id="overviewSearch" type="search" placeholder="Find a chapter…"><select id="overviewFilter"><option value="all">Show all chapters</option><option value="pending">Not started</option><option value="started">In progress</option><option value="done">Completed</option></select><span id="overviewShowing" class="overview-showing"></span></div>
+  <div class="matrix-scroll-hint">↔ Swipe sideways to see every checklist activity</div>
+  <div class="matrix-wrap" id="overviewMatrix"></div>
+  <div class="overview-footnote">✓ Tick an activity here or on “My plan” — both views stay connected. A dash means that activity is not part of this chapter’s schedule.</div>
+ </section>
+ <section id="progressView" class="content-panel hidden">
+  <div class="date-head"><div class="date-title"><div class="date-icon">⭐</div><div><h2>Your progress</h2><p>Every tick is a little win!</p></div></div></div>
+  <div class="progress-list" id="subjectProgressList"></div>
+ </section>
+ <div class="bottom-note">Made for steady learning 💛 · Personal study plan, not a CBSE exam calendar. Progress is saved on this device.</div>
+</div>
+<div class="install-overlay hidden" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+ <div class="install-card">
+  <div class="install-card-top"><div class="install-app-icon">S</div><button class="install-close" id="closeInstallHelp" aria-label="Close">×</button></div>
+  <h2 id="installHelpTitle">Put STUDYHQ on your tablet</h2>
+  <p class="install-intro">Install it once and open it like a normal app. Your study checklist will be available from your home screen.</p>
+  <div class="install-steps" id="installStepsAndroid">
+   <strong>Android tablet (Chrome)</strong>
+   <ol><li>Open the STUDYHQ website in Chrome.</li><li>Tap the <b>⋮</b> menu in the top corner.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol>
+  </div>
+  <div class="install-steps" id="installStepsApple">
+   <strong>iPad (Safari)</strong>
+   <ol><li>Open the STUDYHQ website in Safari.</li><li>Tap the <b>Share</b> button.</li><li>Scroll and choose <b>Add to Home Screen</b>.</li><li>Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol>
+  </div>
+  <div class="install-steps" id="installStepsOther">
+   <strong>Other tablets</strong>
+   <p>Open the website in a browser that supports installing web apps. Look in the browser menu for <b>Install app</b> or <b>Add to Home screen</b>.</p>
+  </div>
+  <p class="install-note">First, the app must be published at a secure <b>https://</b> web address. Opening the downloaded HTML file alone cannot install it.</p>
+  <button class="smallbtn install-done" id="installHelpDone" type="button">Got it</button>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const PLAN=[{"date":"2026-12-22","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Real Numbers","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q","NCERT Exemplar","Extra Questions"]}]},{"subject":"Science","items":[{"chapter":"Chemical Reactions and Equations","level":"Medium","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Acids, Bases and Salts","level":"Medium","tasks":["Reading"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-23","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Real Numbers","level":"Medium","tasks":["PYQs","Chapter Test"]},{"chapter":"Polynomials","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q"]}]},{"subject":"Science","items":[{"chapter":"Acids, Bases and Salts","level":"Medium","tasks":["In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Metals and Non-metals","level":"Medium","tasks":["Reading","In-text Q"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-24","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Polynomials","level":"Medium","tasks":["NCERT Exemplar","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Pair of Linear Equations in Two Variables","level":"Heavy","tasks":["Reading","NCERT Examples"]}]},{"subject":"SST","items":[{"chapter":"Rise of Nationalism in Europe","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Nationalism in India","level":"Heavy","tasks":["Reading","NCERT Questions","Short Answers"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-25","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Pair of Linear Equations in Two Variables","level":"Heavy","tasks":["NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"Science","items":[{"chapter":"Metals and Non-metals","level":"Medium","tasks":["NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Carbon and its Compounds","level":"Heavy","tasks":["Reading"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-26","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Pair of Linear Equations in Two Variables","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Quadratic Equations","level":"Heavy","tasks":["Reading"]}]},{"subject":"SST","items":[{"chapter":"Nationalism in India","level":"Heavy","tasks":["Long Answers","Map Work","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Making of a Global World (board: 1–1.3)","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"],"tag":"Limited board scope"},{"chapter":"Age of Industrialisation (periodic assessment)","level":"Light","tasks":["Reading","NCERT Questions"],"tag":"Periodic assessment"}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-27","phase":"Catch-up","groups":[],"catchup":true,"note":"No new boxes today. Finish any unticked boxes from the week, then re-solve 10 mistakes from Maths and from Science or SST.","mock":false,"finalFocus":null},{"date":"2026-12-28","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Quadratic Equations","level":"Heavy","tasks":["NCERT Examples","NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"Science","items":[{"chapter":"Carbon and its Compounds","level":"Heavy","tasks":["In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-29","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Quadratic Equations","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Arithmetic Progressions","level":"Heavy","tasks":["Reading"]}]},{"subject":"SST","items":[{"chapter":"Age of Industrialisation (periodic assessment)","level":"Light","tasks":["Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"],"tag":"Periodic assessment"},{"chapter":"Print Culture and the Modern World","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Resources and Development","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-30","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Arithmetic Progressions","level":"Heavy","tasks":["NCERT Examples","NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"Science","items":[{"chapter":"Carbon and its Compounds","level":"Heavy","tasks":["Chapter Test"]},{"chapter":"Periodic Classification (formative only)","level":"Light","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"],"tag":"Formative only"},{"chapter":"Life Processes","level":"Heavy","tasks":["Reading","In-text Q","NCERT Exercise Q"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2026-12-31","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Arithmetic Progressions","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Coordinate Geometry","level":"Medium","tasks":["Reading","NCERT Examples"]}]},{"subject":"SST","items":[{"chapter":"Resources and Development","level":"Medium","tasks":["Map Work","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Forest and Wildlife Resources","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Water Resources","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-01","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Coordinate Geometry","level":"Medium","tasks":["NCERT Exercise Q","NCERT Exemplar","Extra Questions"]}]},{"subject":"Science","items":[{"chapter":"Life Processes","level":"Heavy","tasks":["NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-02","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Coordinate Geometry","level":"Medium","tasks":["PYQs","Chapter Test"]},{"chapter":"Triangles","level":"Heavy","tasks":["Reading","NCERT Examples"]}]},{"subject":"SST","items":[{"chapter":"Water Resources","level":"Light","tasks":["Map Work","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Agriculture","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Map Work","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-03","phase":"Catch-up","groups":[],"catchup":true,"note":"No new boxes today. Finish any unticked boxes from the week, then re-solve 10 mistakes from Maths and from Science or SST.","mock":false,"finalFocus":null},{"date":"2027-01-04","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Triangles","level":"Heavy","tasks":["NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"Science","items":[{"chapter":"Control and Coordination","level":"Medium","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-05","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Triangles","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]}]},{"subject":"SST","items":[{"chapter":"Minerals and Energy Resources","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Map Work","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Manufacturing Industries","level":"Medium","tasks":["Reading"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-06","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Circles","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"Science","items":[{"chapter":"How do Organisms Reproduce?","level":"Medium","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-07","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Circles","level":"Medium","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Introduction to Trigonometry","level":"Medium","tasks":["Reading","NCERT Examples"]}]},{"subject":"Science","items":[{"chapter":"Heredity and Evolution (confirm school scope)","level":"Medium","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"],"tag":"Confirm school scope"},{"chapter":"Light – Reflection and Refraction","level":"Heavy","tasks":["Reading"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-08","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Introduction to Trigonometry","level":"Medium","tasks":["NCERT Exercise Q","NCERT Exemplar","Extra Questions","PYQs"]}]},{"subject":"SST","items":[{"chapter":"Manufacturing Industries","level":"Medium","tasks":["NCERT Questions","Short Answers","Long Answers","Map Work","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Lifelines of National Economy (map pointing only)","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Map Work","Extra Questions","PYQs"],"tag":"Map pointing only"}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-09","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Introduction to Trigonometry","level":"Medium","tasks":["Chapter Test"]},{"chapter":"Trigonometric Identities","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q"]}]},{"subject":"Science","items":[{"chapter":"Light – Reflection and Refraction","level":"Heavy","tasks":["In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-10","phase":"Catch-up","groups":[],"catchup":true,"note":"No new boxes today. Finish any unticked boxes from the week, then re-solve 10 mistakes from Maths and from Science or SST.","mock":false,"finalFocus":null},{"date":"2027-01-11","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Trigonometric Identities","level":"Medium","tasks":["NCERT Exemplar","Extra Questions","PYQs","Chapter Test"]}]},{"subject":"SST","items":[{"chapter":"Lifelines of National Economy (map pointing only)","level":"Light","tasks":["Chapter Test"],"tag":"Map pointing only"},{"chapter":"Power-sharing","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Federalism","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-12","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Heights and Distances","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q","NCERT Exemplar","Extra Questions"]}]},{"subject":"Science","items":[{"chapter":"Light – Reflection and Refraction","level":"Heavy","tasks":["PYQs","Chapter Test"]},{"chapter":"The Human Eye and the Colourful World","level":"Light","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-13","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Heights and Distances","level":"Medium","tasks":["PYQs","Chapter Test"]},{"chapter":"Areas Related to Circles","level":"Medium","tasks":["Reading","NCERT Examples","NCERT Exercise Q"]}]},{"subject":"SST","items":[{"chapter":"Federalism","level":"Medium","tasks":["PYQs","Chapter Test"]},{"chapter":"Gender, Religion and Caste","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Political Parties","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-14","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Areas Related to Circles","level":"Medium","tasks":["NCERT Exemplar","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Surface Areas and Volumes","level":"Medium","tasks":["Reading"]}]},{"subject":"Science","items":[{"chapter":"Electricity","level":"Heavy","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-15","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Surface Areas and Volumes","level":"Medium","tasks":["NCERT Examples","NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"SST","items":[{"chapter":"Political Parties","level":"Medium","tasks":["Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Outcomes of Democracy","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Development","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-16","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Surface Areas and Volumes","level":"Medium","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Statistics","level":"Heavy","tasks":["Reading","NCERT Examples"]}]},{"subject":"Science","items":[{"chapter":"Electricity","level":"Heavy","tasks":["PYQs","Chapter Test"]},{"chapter":"Magnetic Effects of Electric Current","level":"Heavy","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-17","phase":"Catch-up","groups":[],"catchup":true,"note":"No new boxes today. Finish any unticked boxes from the week, then re-solve 10 mistakes from Maths and from Science or SST.","mock":false,"finalFocus":null},{"date":"2027-01-18","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Statistics","level":"Heavy","tasks":["NCERT Exercise Q","NCERT Exemplar"]}]},{"subject":"SST","items":[{"chapter":"Development","level":"Medium","tasks":["Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Sectors of the Indian Economy","level":"Medium","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Money and Credit","level":"Medium","tasks":["Reading"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-19","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Statistics","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Probability","level":"Medium","tasks":["Reading","NCERT Examples"]}]},{"subject":"Science","items":[{"chapter":"Magnetic Effects of Electric Current","level":"Heavy","tasks":["Extra Questions","PYQs","Chapter Test"]},{"chapter":"Our Environment","level":"Light","tasks":["Reading","In-text Q","NCERT Exercise Q","NCERT Exemplar","Key Practice","Extra Questions","PYQs","Chapter Test"]}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-20","phase":"Learning","groups":[{"subject":"Maths","items":[{"chapter":"Probability","level":"Medium","tasks":["NCERT Exercise Q","NCERT Exemplar","Extra Questions","PYQs","Chapter Test"]}]},{"subject":"SST","items":[{"chapter":"Money and Credit","level":"Medium","tasks":["NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"]},{"chapter":"Globalisation (board: what & factors)","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"],"tag":"Limited board scope"},{"chapter":"Consumer Rights (project work)","level":"Light","tasks":["Reading","NCERT Questions","Short Answers","Long Answers","Extra Questions","PYQs","Chapter Test"],"tag":"Project work"}]}],"catchup":false,"note":null,"mock":false,"finalFocus":null},{"date":"2027-01-21","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Real Numbers","level":"Medium","tasks":["Revision"]}]},{"subject":"Maths","items":[{"chapter":"Polynomials","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Chemical Reactions and Equations","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Acids, Bases and Salts","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Metals and Non-metals","level":"Medium","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-22","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Pair of Linear Equations in Two Variables","level":"Heavy","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Rise of Nationalism in Europe","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Nationalism in India","level":"Heavy","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Making of a Global World (board: 1–1.3)","level":"Light","tasks":["Revision"],"tag":"Limited board scope"}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-23","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Quadratic Equations","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Carbon and its Compounds","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Periodic Classification (formative only)","level":"Light","tasks":["Revision"],"tag":"Formative only"}]},{"subject":"Science","items":[{"chapter":"Life Processes","level":"Heavy","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-24","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Arithmetic Progressions","level":"Heavy","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Age of Industrialisation (periodic assessment)","level":"Light","tasks":["Revision"],"tag":"Periodic assessment"}]},{"subject":"SST","items":[{"chapter":"Print Culture and the Modern World","level":"Light","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Resources and Development","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Forest and Wildlife Resources","level":"Light","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Water Resources","level":"Light","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-25","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Coordinate Geometry","level":"Medium","tasks":["Revision"]}]},{"subject":"Maths","items":[{"chapter":"Triangles","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Control and Coordination","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"How do Organisms Reproduce?","level":"Medium","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-26","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Circles","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Agriculture","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Minerals and Energy Resources","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Manufacturing Industries","level":"Medium","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-27","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Introduction to Trigonometry","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Heredity and Evolution (confirm school scope)","level":"Medium","tasks":["Revision"],"tag":"Confirm school scope"}]},{"subject":"Science","items":[{"chapter":"Light – Reflection and Refraction","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"The Human Eye and the Colourful World","level":"Light","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-28","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Trigonometric Identities","level":"Medium","tasks":["Revision"]}]},{"subject":"Maths","items":[{"chapter":"Heights and Distances","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Lifelines of National Economy (map pointing only)","level":"Light","tasks":["Revision"],"tag":"Map pointing only"}]},{"subject":"SST","items":[{"chapter":"Power-sharing","level":"Light","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Federalism","level":"Medium","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-29","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Areas Related to Circles","level":"Medium","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Electricity","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Magnetic Effects of Electric Current","level":"Heavy","tasks":["Revision"]}]},{"subject":"Science","items":[{"chapter":"Our Environment","level":"Light","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-30","phase":"Revision","groups":[{"subject":"Maths","items":[{"chapter":"Surface Areas and Volumes","level":"Medium","tasks":["Revision"]}]},{"subject":"Maths","items":[{"chapter":"Statistics","level":"Heavy","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Gender, Religion and Caste","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Political Parties","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Outcomes of Democracy","level":"Light","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Development","level":"Medium","tasks":["Revision"]}]}],"catchup":false,"note":null,"mock":true,"finalFocus":null},{"date":"2027-01-31","phase":"Final revision","groups":[{"subject":"Maths","items":[{"chapter":"Probability","level":"Medium","tasks":["Revision"]}]},{"subject":"SST","items":[{"chapter":"Sectors of the Indian Economy","level":"Medium","tasks":["Revision"]},{"chapter":"Money and Credit","level":"Medium","tasks":["Revision"]},{"chapter":"Globalisation (board: what & factors)","level":"Light","tasks":["Revision"],"tag":"Limited board scope"},{"chapter":"Consumer Rights (project work)","level":"Light","tasks":["Revision"],"tag":"Project work"}]}],"catchup":false,"note":null,"mock":false,"finalFocus":"Formula sheets · Science diagrams · SST map sheets"}];
+const DB = {
+  math: {
+    name:'Mathematics – Standard', code:'041', icon:'∑', color:'math',
+    caption:'15 chapters · 8 preparation activities per chapter',
+    source:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf',
+    sourceLabel:'CBSE Class X Mathematics 2026–27',
+    cols:['Reading','NCERT Examples','NCERT Exercise Q','NCERT Exemplar','Extra Questions','PYQs','Chapter Test','Revision'],
+    groups:[{name:'Mathematics',chapters:[
+      'Real Numbers','Polynomials','Pair of Linear Equations in Two Variables','Quadratic Equations','Arithmetic Progressions','Coordinate Geometry','Triangles','Circles','Introduction to Trigonometry','Trigonometric Identities','Heights and Distances','Areas Related to Circles','Surface Areas and Volumes','Statistics','Probability'
+    ]}]
+  },
+  science: {
+    name:'Science', code:'086', icon:'⚗', color:'science',
+    caption:'14 chapter/topic groups · 9 preparation activities per chapter',
+    source:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf',
+    sourceLabel:'CBSE Class X Science 2026–27',
+    cols:['Reading','In-text Q','NCERT Exercise Q','NCERT Exemplar','Key Practice','Extra Questions','PYQs','Chapter Test','Revision'],
+    groups:[
+      {name:'Chemistry · Chemical Substances',chapters:[
+        {name:'Chemical Reactions and Equations'},
+        {name:'Acids, Bases and Salts'},
+        {name:'Metals and Non-metals'},
+        {name:'Carbon and its Compounds'},
+        {name:'Periodic Classification of Elements',note:'Formative assessment only',tag:'Formative only'}
+      ]},
+      {name:'Biology · World of Living',chapters:[
+        {name:'Life Processes'},
+        {name:'Control and Coordination'},
+        {name:'How do Organisms Reproduce?'},
+        {name:'Heredity and Evolution',note:'CBSE notes this area as not assessed in the year-end examination; confirm the exact classroom scope with the school.',tag:'Check school scope'}
+      ]},
+      {name:'Physics · Natural Phenomena and Effects of Current',chapters:[
+        {name:'Light – Reflection and Refraction'},
+        {name:'The Human Eye and the Colourful World'},
+        {name:'Electricity'},
+        {name:'Magnetic Effects of Electric Current',note:'Motor, electromagnetic induction and electric generator are formative-only topics.',tag:'Partial formative content'}
+      ]},
+      {name:'Environment · Natural Resources',chapters:[{name:'Our Environment'}]}
+    ]
+  },
+  sst: {
+    name:'Social Science', code:'087', icon:'◎', color:'sst',
+    caption:'22 chapters · 9 preparation activities where applicable',
+    source:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf',
+    sourceLabel:'CBSE Class X Social Science 2026–27',
+    cols:['Reading','NCERT Questions','Short Answers','Long Answers','Map Work','Extra Questions','PYQs','Chapter Test','Revision'],
+    groups:[
+      {name:'History · India and the Contemporary World – II',chapters:[
+        {name:'The Rise of Nationalism in Europe'},
+        {name:'Nationalism in India',map:true},
+        {name:'The Making of a Global World',note:'Board assessment: subtopics 1 to 1.3. Remaining specified portions form part of the interdisciplinary project.',tag:'Limited board scope'},
+        {name:'The Age of Industrialisation',note:'Periodic assessment only.',tag:'Periodic assessment'},
+        {name:'Print Culture and the Modern World'}
+      ]},
+      {name:'Geography · Contemporary India – II',chapters:[
+        {name:'Resources and Development',map:true},
+        {name:'Forest and Wildlife Resources'},
+        {name:'Water Resources',map:true},
+        {name:'Agriculture',map:true},
+        {name:'Minerals and Energy Resources',map:true},
+        {name:'Manufacturing Industries',map:true},
+        {name:'Lifelines of National Economy',map:true,note:'Map pointing only in the Board Examination.',tag:'Map work only'}
+      ]},
+      {name:'Political Science · Democratic Politics – II',chapters:[
+        {name:'Power-sharing'}, {name:'Federalism'}, {name:'Gender, Religion and Caste'}, {name:'Political Parties'}, {name:'Outcomes of Democracy'}
+      ]},
+      {name:'Economics · Understanding Economic Development',chapters:[
+        {name:'Development'}, {name:'Sectors of the Indian Economy'}, {name:'Money and Credit'},
+        {name:'Globalisation and the Indian Economy',note:'Board assessment: What is Globalisation? and Factors that have enabled Globalisation. Other specified portions are part of the interdisciplinary project.',tag:'Limited board scope'},
+        {name:'Consumer Rights',note:'Project work.',tag:'Project work'}
+      ]}
+    ]
+  }
+};
+const SCHEDULE_KEY='studyhq_schedule_2026_27_v1';
+const CHAPTER_KEY='studyhq_class10_2026_27_v1';
+const NATIVE_APP = new URLSearchParams(location.search).get('native') === '1';
+if (NATIVE_APP) document.body.classList.add('native-app');
+let state={theme:'light',done:{}};let selected=0;let chapterState={checks:{}};let toastTimer;
+const $=id=>document.getElementById(id);
+const colors={Maths:'math',Science:'science',SST:'sst'};
+const subjIcon={Maths:'➗',Science:'🔬',SST:'🌍'};
+const dateFmt=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long'});
+function dayKey(day){return day.date}
+function taskKey(day,group,item,task,index){return `${day.date}|${group.subject}|${item.chapter}|${task}|${index}`}
+function dayTasks(day){let n=0,d=0;for(const g of day.groups)for(const it of g.items)for(let i=0;i<it.tasks.length;i++){n++;if(state.done[taskKey(day,g,it,it.tasks[i],i)])d++;}return {n,d,pct:n?Math.round(d/n*100):0}}
+function allCounts(){let n=0,d=0;for(const day of PLAN){for(const g of day.groups)for(const it of g.items)for(let i=0;i<it.tasks.length;i++){n++;if(state.done[taskKey(day,g,it,it.tasks[i],i)])d++;}}return {n,d,pct:n?Math.round(d/n*100):0}}
+function load(){try{const raw=localStorage.getItem(SCHEDULE_KEY);if(raw){const p=JSON.parse(raw);state={...state,...p,done:p.done||{}};}const old=localStorage.getItem(CHAPTER_KEY);if(old){chapterState=JSON.parse(old);}}catch(e){console.warn(e)}}
+function save(){try{localStorage.setItem(SCHEDULE_KEY,JSON.stringify(state));}catch(e){showToast('Could not save. Please save a backup.')}}
+function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function renderSummary(){const a=allCounts();$('allPct').textContent=a.pct+'%';$('allCount').textContent=`${a.d} of ${a.n} tasks done`;$('allBar').style.width=a.pct+'%';const cur=dayTasks(PLAN[selected]);$('todayCount').textContent=`${cur.d}/${cur.n}`;$('daysLeft').textContent=PLAN.length-selected;}
+function renderWeekStrip(){const day=PLAN[selected],start=Math.floor(selected/7)*7,arr=PLAN.slice(start,Math.min(start+7,PLAN.length));$('weekStrip').innerHTML='';arr.forEach((d)=>{const idx=PLAN.indexOf(d),dt=new Date(d.date+'T12:00:00');const b=document.createElement('button');b.className='day-pill'+(idx===selected?' active':'')+(dayTasks(d).pct===100&&dayTasks(d).n?' done':'');b.innerHTML=`<small>${dt.toLocaleDateString('en-IN',{weekday:'short'})}</small><strong>${dt.getDate()}</strong>`;b.addEventListener('click',()=>selectDay(idx));$('weekStrip').appendChild(b)});}
+function renderDay(){const d=PLAN[selected],dt=new Date(d.date+'T12:00:00');$('dateTitle').textContent=dateFmt.format(dt);const subjects=[...new Set(d.groups.map(g=>g.subject))];$('dateSubtitle').textContent=d.phase+(subjects.length?' · '+subjects.join(' + '):'');$('dateEmoji').textContent=d.catchup?'🌈':d.phase==='Revision'?'🔁':d.phase==='Final revision'?'🎯':'🗓️';$('prevDay').disabled=selected===0;$('nextDay').disabled=selected===PLAN.length-1;renderWeekStrip();
+ const counts=dayTasks(d);$('dayProgressText').textContent=d.catchup?'Catch-up day':d.phase==='Revision'?'Revision checklist':d.phase==='Final revision'?'Final revision day':"Today's checklist";$('dayProgressCount').textContent=`${counts.d} of ${counts.n} done`;$('dayBar').style.width=counts.pct+'%';
+ const root=$('dayContent');root.innerHTML='';if(d.catchup){const box=document.createElement('div');box.className='note';box.innerHTML='🌈 <strong>Catch-up day!</strong><br>'+d.note;root.appendChild(box);const helper=document.createElement('div');helper.className='empty-day';helper.innerHTML='<div class="emoji">🧩</div>Use today to finish anything left over and practise your tricky questions.';root.appendChild(helper);return;}
+ if(d.phase==='Final revision'&&d.finalFocus){const n=document.createElement('div');n.className='note';n.innerHTML='🎯 <strong>Final focus:</strong> '+d.finalFocus;root.appendChild(n)}
+ d.groups.forEach(g=>{const card=document.createElement('section');card.className='subject-card';const band=document.createElement('div');band.className='subject-band '+colors[g.subject];band.innerHTML=`<span class="subject-icon">${subjIcon[g.subject]}</span><span>${g.subject}</span>`;card.appendChild(band);const body=document.createElement('div');body.className='subject-body';g.items.forEach(it=>{const ch=document.createElement('div');ch.className='chapter';const top=document.createElement('div');top.className='chapter-top';const left=document.createElement('div');left.style.minWidth='0';const name=document.createElement('div');name.className='chapter-name';name.textContent=it.chapter;left.appendChild(name);if(it.tag||it.note){const sub=document.createElement('div');sub.className='chapter-sub';sub.textContent=[it.tag,it.note].filter(Boolean).join(' · ');left.appendChild(sub);}const level=document.createElement('span');level.className='level';level.textContent=it.level;top.append(left,level);ch.appendChild(top);const tasks=document.createElement('div');tasks.className='tasks';it.tasks.forEach((t,i)=>{const label=document.createElement('label');const k=taskKey(d,g,it,t,i);const on=!!state.done[k];label.className='task'+(on?' done':'');const input=document.createElement('input');input.type='checkbox';input.checked=on;input.setAttribute('aria-label',it.chapter+' – '+t);const text=document.createElement('span');text.textContent=t;input.addEventListener('change',()=>{if(input.checked)state.done[k]=true;else delete state.done[k];save();refreshViews();});label.append(input,text);tasks.appendChild(label)});ch.appendChild(tasks);body.appendChild(ch)});card.appendChild(body);root.appendChild(card)});
+ if(d.mock){const n=document.createElement('div');n.className='note';n.innerHTML='📝 <strong>Also today:</strong> 1 timed full-length mock paper. Maths on alternate days; Science/SST on their days.';root.appendChild(n)}
+}
+function selectDay(i){selected=Math.max(0,Math.min(PLAN.length-1,i));renderSummary();renderDay();}
+function setView(name){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));['plan','overview','chapters','progress'].forEach(x=>$(x+'View').classList.toggle('hidden',x!==name));if(name==='overview')renderOverview();if(name==='chapters')renderChapters();if(name==='progress')renderProgress();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('prevDay').addEventListener('click',()=>selectDay(selected-1));$('nextDay').addEventListener('click',()=>selectDay(selected+1));
+function canonicalChapter(name){const aliases={'The Rise of Nationalism in Europe':'Rise of Nationalism in Europe','The Making of a Global World':'Making of a Global World (board: 1–1.3)','The Age of Industrialisation':'Age of Industrialisation (periodic assessment)','Globalisation and the Indian Economy':'Globalisation (board: what & factors)','Consumer Rights':'Consumer Rights (project work)','Periodic Classification of Elements':'Periodic Classification (formative only)','Heredity and Evolution':'Heredity and Evolution (confirm school scope)','Lifelines of National Economy':'Lifelines of National Economy (map pointing only)'};return aliases[name]||name}
+function scheduledChapterCount(subject,chapter){let n=0,d=0;const canonical=canonicalChapter(chapter);for(const day of PLAN)for(const group of day.groups)if(group.subject===subject)for(const item of group.items)if(item.chapter===canonical||canonicalChapter(item.chapter)===canonical){for(let i=0;i<item.tasks.length;i++){n++;if(state.done[taskKey(day,group,item,item.tasks[i],i)])d++;}}return {n,d}}
+function renderChapters(){const grid=$('chapterGrid');grid.innerHTML='';const q=$('chapterSearch').value.toLowerCase(),s=$('chapterSubject').value;const groups=[['math','Maths'],['science','Science'],['sst','SST']];groups.forEach(([id,label])=>{if(s!=='all'&&s!==id)return;const d=DB[id];d.groups.forEach(g=>g.chapters.forEach(raw=>{const ch=typeof raw==='string'?{name:raw}:{...raw};if(!ch.name.toLowerCase().includes(q))return;const stats=scheduledChapterCount(label,ch.name);const pct=stats.n?Math.round(stats.d/stats.n*100):0;const tile=document.createElement('div');tile.className='chapter-tile';tile.innerHTML=`<h3>${ch.name}</h3><p>${label}${ch.tag?' · '+ch.tag:''}</p><div class="tile-bar"><span style="width:${pct}%"></span></div><div class="tile-foot"><span>${stats.d} of ${stats.n} scheduled tasks</span><strong>${pct}%</strong></div>`;grid.appendChild(tile)}))});if(!grid.children.length)grid.innerHTML='<div class="empty-day">No chapters found.</div>'}
+$('chapterSearch').addEventListener('input',renderChapters);$('chapterSubject').addEventListener('change',renderChapters);
+function renderProgress(){const root=$('subjectProgressList');root.innerHTML='';const total=allCounts();const overall=document.createElement('div');overall.className='progress-row';overall.innerHTML=`<div class="progress-row-head"><span>All scheduled tasks</span><span>${total.pct}%</span></div><div class="bar"><span style="width:${total.pct}%"></span></div><small>${total.d} of ${total.n} tasks finished</small>`;root.appendChild(overall);for(const subject of ['Maths','Science','SST']){let n=0,d=0;for(const day of PLAN)for(const g of day.groups)if(g.subject===subject)for(const it of g.items)for(let i=0;i<it.tasks.length;i++){n++;if(state.done[taskKey(day,g,it,it.tasks[i],i)])d++;}const pct=n?Math.round(d/n*100):0;const el=document.createElement('div');el.className='progress-row';el.innerHTML=`<div class="progress-row-head"><span>${subjIcon[subject]} ${subject}</span><span>${pct}%</span></div><div class="bar"><span style="width:${pct}%"></span></div><small>${d} of ${n} scheduled tasks done</small>`;root.appendChild(el)}const days=PLAN.map((d,i)=>({d,i,c:dayTasks(d)})).filter(x=>x.c.n);const completed=days.filter(x=>x.c.pct===100).length;const x=document.createElement('div');x.className='progress-row';x.innerHTML=`<div class="progress-row-head"><span>Days fully completed</span><span>${completed}/${days.length}</span></div><small>Finish each day's tasks to build a steady study habit.</small>`;root.appendChild(x)}
+
+let overviewSubject='math';
+const overviewLabels={math:'Maths',science:'Science',sst:'SST'};
+function chapterActivityEntries(subjectLabel,chapterName,activity){
+ const target=canonicalChapter(chapterName),entries=[];
+ for(const day of PLAN)for(const group of day.groups){
+  if(group.subject!==subjectLabel)continue;
+  for(const item of group.items){
+   if(canonicalChapter(item.chapter)!==target)continue;
+   item.tasks.forEach((task,index)=>{if(task===activity)entries.push({key:taskKey(day,group,item,task,index),checked:!!state.done[taskKey(day,group,item,task,index)]})});
+  }
+ }
+ return entries;
+}
+function overviewChapterStats(subjectLabel,chapter,columns){let n=0,d=0;columns.forEach(activity=>chapterActivityEntries(subjectLabel,chapter.name,activity).forEach(entry=>{n++;if(entry.checked)d++}));return {n,d,pct:n?Math.round(d/n*100):0,complete:n>0&&d===n,started:d>0&&d<n};}
+function overviewSubjectStats(key){const def=DB[key],label=overviewLabels[key];let n=0,d=0,complete=0,started=0;def.groups.forEach(group=>group.chapters.forEach(raw=>{const ch=typeof raw==='string'?{name:raw}:raw;const st=overviewChapterStats(label,ch,def.cols);n+=st.n;d+=st.d;if(st.complete)complete++;if(st.started)started++;}));return {n,d,pct:n?Math.round(d/n*100):0,complete,started,totalChapters:def.groups.reduce((sum,g)=>sum+g.chapters.length,0)};}
+function renderOverview(){
+ const key=overviewSubject,def=DB[key],label=overviewLabels[key],stats=overviewSubjectStats(key);
+ document.querySelectorAll('#overviewTabs .subject-pill').forEach(b=>b.classList.toggle('active',b.dataset.subject===key));
+ $('overviewStats').innerHTML='';
+ const cards=[{v:stats.pct+'%',l:'Subject progress'},{v:stats.complete+'/'+stats.totalChapters,l:'Chapters finished'},{v:(stats.n-stats.d),l:'Activities left'}];
+ cards.forEach(c=>{const el=document.createElement('div');el.className='overview-stat';const v=document.createElement('strong');v.textContent=c.v;const t=document.createElement('span');t.textContent=c.l;el.append(v,t);$('overviewStats').appendChild(el)});
+ const wrap=$('overviewMatrix');const savedLeft=wrap.scrollLeft,savedTop=wrap.scrollTop;wrap.innerHTML='';const table=document.createElement('table');table.className='matrix-table';
+ const thead=document.createElement('thead'),hr=document.createElement('tr');
+ ['CHAPTER',...def.cols,'PROGRESS'].forEach((name,i)=>{const th=document.createElement('th');th.textContent=name;hr.appendChild(th)});thead.appendChild(hr);table.appendChild(thead);
+ const tbody=document.createElement('tbody');const query=$('overviewSearch').value.trim().toLowerCase(),filter=$('overviewFilter').value;let shown=0;
+ def.groups.forEach(group=>{
+  const rows=[];group.chapters.forEach(raw=>{const ch=typeof raw==='string'?{name:raw}:{...raw};if(query&&!ch.name.toLowerCase().includes(query))return;const st=overviewChapterStats(label,ch,def.cols);if(filter==='pending'&&(!st.n||st.d!==0))return;if(filter==='started'&&!st.started)return;if(filter==='done'&&!st.complete)return;rows.push({ch,st})});
+  if(!rows.length)return;
+  const sectionRow=document.createElement('tr');sectionRow.className='matrix-group';const sectionCell=document.createElement('td');sectionCell.colSpan=def.cols.length+2;sectionCell.textContent=group.name;sectionRow.appendChild(sectionCell);tbody.appendChild(sectionRow);
+  rows.forEach(({ch,st})=>{
+   shown++;const tr=document.createElement('tr');const chapterCell=document.createElement('td');chapterCell.className='chapter-cell';const title=document.createElement('strong');title.textContent=ch.name;chapterCell.appendChild(title);if(ch.tag||ch.note){const note=document.createElement('small');note.textContent=[ch.tag,ch.note].filter(Boolean).join(' · ');chapterCell.appendChild(note)}tr.appendChild(chapterCell);
+   def.cols.forEach(activity=>{const td=document.createElement('td');td.className='matrix-cell';const entries=chapterActivityEntries(label,ch.name,activity);if(!entries.length){td.classList.add('matrix-na');td.textContent='—';td.title='Not included in this schedule';}else{const input=document.createElement('input');input.type='checkbox';input.className='matrix-check';const done=entries.filter(e=>e.checked).length;input.checked=done===entries.length;input.indeterminate=done>0&&done<entries.length;input.setAttribute('aria-label',`${ch.name}: ${activity}`);input.title=entries.length>1?`${done} of ${entries.length} scheduled ${activity} tasks completed`:`${activity} – ${ch.name}`;input.addEventListener('change',()=>{entries.forEach(e=>{if(input.checked)state.done[e.key]=true;else delete state.done[e.key]});save();refreshViews()});td.appendChild(input);if(entries.length>1){const count=document.createElement('small');count.className='matrix-count';count.textContent=`${done}/${entries.length}`;td.appendChild(count)}}tr.appendChild(td)});
+   const progress=document.createElement('td');progress.className='matrix-progress';if(st.n){const pct=document.createElement('strong');pct.textContent=st.pct+'%';const small=document.createElement('small');small.textContent=`${st.d}/${st.n} done`;const bar=document.createElement('div');bar.className='tile-bar';const fill=document.createElement('span');fill.style.width=st.pct+'%';bar.appendChild(fill);progress.append(pct,small,bar)}else{progress.textContent='Not scheduled'}tr.appendChild(progress);tbody.appendChild(tr);
+  });
+ });
+ if(!shown){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=def.cols.length+2;td.className='empty-day';td.textContent='No chapters match this filter.';tr.appendChild(td);tbody.appendChild(tr)}
+ table.appendChild(tbody);wrap.appendChild(table);wrap.scrollLeft=savedLeft;wrap.scrollTop=savedTop;$('overviewShowing').textContent=`Showing ${shown} of ${stats.totalChapters} chapters`;
+}
+function refreshViews(){renderSummary();renderDay();if(!$('overviewView').classList.contains('hidden'))renderOverview();if(!$('chaptersView').classList.contains('hidden'))renderChapters();if(!$('progressView').classList.contains('hidden'))renderProgress();}
+document.querySelectorAll('#overviewTabs .subject-pill').forEach(b=>b.addEventListener('click',()=>{overviewSubject=b.dataset.subject;renderOverview()}));
+$('overviewSearch').addEventListener('input',renderOverview);$('overviewFilter').addEventListener('change',renderOverview);
+$('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('themeBtn').textContent=state.theme==='dark'?'☀️ Light':'🌙 Dark';save()});
+function applyStudyHQBackup(raw){
+ try{
+  const p=typeof raw==='string'?JSON.parse(raw):raw;
+  if(!p||typeof p.scheduleChecks!=='object'||p.scheduleChecks===null)throw new Error('Invalid backup');
+  state.done=p.scheduleChecks;
+  state.theme=p.theme==='dark'?'dark':'light';
+  if(p.chapterChecklist)chapterState=p.chapterChecklist;
+  document.documentElement.dataset.theme=state.theme;
+  $('themeBtn').textContent=state.theme==='dark'?'☀️ Light':'🌙 Dark';
+  save();
+  try{localStorage.setItem(CHAPTER_KEY,JSON.stringify(chapterState));}catch(e){}
+  refreshViews();
+  showToast('Backup restored!');
+  return true;
+ }catch(e){showToast('That backup file could not be read.');return false;}
+}
+window.studyHQImportBackupText=applyStudyHQBackup;
+$('exportBtn').addEventListener('click',()=>{
+ const payload={app:'STUDYHQ',session:'2026-27',scheduleChecks:state.done,theme:state.theme,chapterChecklist:chapterState};
+ const json=JSON.stringify(payload,null,2);
+ if(window.StudyHQNative&&typeof window.StudyHQNative.saveBackup==='function'){
+  window.StudyHQNative.saveBackup(json);showToast('Choose where to save your backup');return;
+ }
+ const blob=new Blob([json],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='studyhq-progress-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup saved!');
+});
+$('importBtn').addEventListener('click',()=>{
+ if(window.StudyHQNative&&typeof window.StudyHQNative.openBackupPicker==='function'){
+  window.StudyHQNative.openBackupPicker();return;
+ }
+ $('importFile').click();
+});
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyStudyHQBackup(r.result);r.readAsText(f);e.target.value=''});
+load();document.documentElement.dataset.theme=state.theme;$('themeBtn').textContent=state.theme==='dark'?'☀️ Light':'🌙 Dark';const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;const found=PLAN.findIndex(d=>d.date===iso);selected=found>=0?found:(iso<PLAN[0].date?0:PLAN.length-1);renderSummary();renderDay();
+
+// Install as a tablet-friendly Progressive Web App (PWA).
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('installBtn');
+const installHelp = document.getElementById('installHelp');
+const isAppleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function showInstallHelp(){
+  document.getElementById('installStepsApple').classList.toggle('hidden', !isAppleTouch);
+  document.getElementById('installStepsAndroid').classList.toggle('hidden', isAppleTouch);
+  document.getElementById('installStepsOther').classList.toggle('hidden', isAppleTouch || /Android/i.test(navigator.userAgent));
+  installHelp.classList.remove('hidden');
+}
+function hideInstallHelp(){installHelp.classList.add('hidden');}
+document.getElementById('closeInstallHelp').addEventListener('click',hideInstallHelp);
+document.getElementById('installHelpDone').addEventListener('click',hideInstallHelp);
+installHelp.addEventListener('click',e=>{if(e.target===installHelp)hideInstallHelp()});
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredInstallPrompt=e;installBtn.textContent='📲 Install app';
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;installBtn.textContent='✓ App installed';installBtn.disabled=true;showToast('STUDYHQ is installed!');
+});
+installBtn.addEventListener('click',async()=>{
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const choice=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    if(choice && choice.outcome==='accepted'){installBtn.textContent='✓ App installed';}
+    else showInstallHelp();
+    return;
+  }
+  if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
+    installBtn.textContent='✓ App installed';showToast('STUDYHQ is already on this device.');return;
+  }
+  showInstallHelp();
+});
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){installBtn.textContent='✓ App installed';}
+if(!NATIVE_APP && 'serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('STUDYHQ offline setup could not start:',err)));
+}
+
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+BUILD THE APK ONLINE (no Android Studio needed)
+1. Create a free account at github.com and make a new repository (any name).
+2. Upload ALL files of this folder to it, including the hidden .github folder
+   (on a computer: unzip, then drag the contents into the repo's "Upload files" page).
+3. Open the repo > Actions tab > "Build STUDYHQ APK" > Run workflow.
+4. After ~5 minutes open the finished run and download the artifact
+   "STUDYHQ-debug-apk" (a zip containing app-debug.apk).
+5. Send app-debug.apk to the tablet via WhatsApp (as Document) and install it.
